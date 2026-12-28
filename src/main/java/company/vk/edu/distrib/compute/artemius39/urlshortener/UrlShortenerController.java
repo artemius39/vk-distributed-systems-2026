@@ -13,6 +13,7 @@ public class UrlShortenerController implements UrlShortenerService {
     public static final String LINKS_URI = "/v0/links/";
     private static final String ROOT_URI = "/";
     private static final int SERVER_STOP_DELAY = 1;
+    private static final String HOSTNAME = "localhost";
 
     private final HttpServer server;
     private final UrlShortenerHandler handler;
@@ -22,6 +23,10 @@ public class UrlShortenerController implements UrlShortenerService {
         NEW,
         STARTED,
         STOPPED
+    }
+
+    public UrlShortenerController(int port, UrlShortenerHandler handler) throws IOException {
+        this(new InetSocketAddress(HOSTNAME, port), handler);
     }
 
     public UrlShortenerController(InetSocketAddress address, UrlShortenerHandler handler) throws IOException {
