@@ -27,7 +27,6 @@ public class ReplicaConfig {
         try {
             List<URI> configuredReplicas = replicas;
             if (configuredReplicas == null) {
-                // Tests publish the cluster after constructing and starting the nodes.
                 String cluster = System.getProperty("CLUSTER", Integer.toString(port));
                 try {
                     configuredReplicas = Arrays.stream(cluster.split(",", -1))
